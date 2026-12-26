@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Accept supplied 24-row CSV, preserve schema, create working output.",PASS — 24 rows validated and copied to working-output.csv.,PASS,evidence/execution-log.txt; working-output.csv
+T02,Missing or empty input,Reject empty input safely with clear error; do not impute missing values.,PASS — Input is empty; recovery workflow stopped safely.,PASS,evidence/execution-log.txt
+T03,Constraint violation,Reject negative requests value with clear constraint error.,PASS — Constraint violation: requests cannot be negative.,PASS,evidence/execution-log.txt
+T04,Backup and recovery,Create backup and restore an identical 24-row dataset.,PASS — restored output matches original: True.,PASS,backup/practice-data-backup.csv; recovered-output.csv; evidence/execution-log.txt
+T05,Rollback,Restore deliberately modified working output from backup.,PASS — rollback output matches original: True.,PASS,working-output.csv; evidence/execution-log.txt
